@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Mask Detector</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Mask Detector</h1>
+    <p>ตรวจจับการใส่หน้ากากอนามัย</p>
+  </header>
+
+  <main>
+    <div id="camera-box">
+      <video id="video" playsinline muted></video>
+      <div id="placeholder">กด "เริ่มตรวจจับ" เพื่อเปิดกล้อง</div>
+    </div>
+
+    <div id="result" class="idle">
+      <div id="label">—</div>
+      <div id="percent"></div>
+    </div>
+
+    <div id="bars">
+      <div class="bar"><span>MASK</span><div class="track"><div id="bar-mask" class="fill mask"></div></div><b id="p-mask">0%</b></div>
+      <div class="bar"><span>NO MASK</span><div class="track"><div id="bar-nomask" class="fill nomask"></div></div><b id="p-nomask">0%</b></div>
+    </div>
+
+    <div id="buttons">
+      <button id="start">เริ่มตรวจจับ</button>
+      <button id="flip" disabled>สลับกล้อง</button>
+    </div>
+    <p id="status">โมเดล: Teachable Machine (MASK / NO MASK)</p>
+  </main>
+
+  <footer>LAB08 · รุ่งเรือง สุขวิทย์</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+  <script src="model.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
